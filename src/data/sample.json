@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s1",
+    "name": "Starlight Brewing",
+    "brewery_type": "micro",
+    "city": "Lakeside",
+    "state": "California",
+    "website_url": "https://starlight.example"
+  },
+  {
+    "id": "s2",
+    "name": "Moonbeam Ales",
+    "brewery_type": "regional",
+    "city": "Riverton",
+    "state": "Oregon",
+    "website_url": "https://moonbeam.example"
+  },
+  {
+    "id": "s3",
+    "name": "Nebula Brew Co.",
+    "brewery_type": "brewpub",
+    "city": "Springfield",
+    "state": "Illinois",
+    "website_url": "https://nebula.example"
+  },
+  {
+    "id": "s4",
+    "name": "Orbit Craft",
+    "brewery_type": "micro",
+    "city": "Maple",
+    "state": "Minnesota",
+    "website_url": "https://orbit.example"
+  },
+  {
+    "id": "s5",
+    "name": "Celeste Taproom",
+    "brewery_type": "taproom",
+    "city": "Fairview",
+    "state": "Colorado",
+    "website_url": "https://celeste.example"
+  },
+  {
+    "id": "s6",
+    "name": "Galaxy Brewhouse",
+    "brewery_type": "regional",
+    "city": "Ridgefield",
+    "state": "Washington",
+    "website_url": "https://galaxy.example"
+  },
+  {
+    "id": "s7",
+    "name": "Comet Brewery",
+    "brewery_type": "micro",
+    "city": "Oakwood",
+    "state": "Texas",
+    "website_url": "https://comet.example"
+  },
+  {
+    "id": "s8",
+    "name": "Astra Ferments",
+    "brewery_type": "brewpub",
+    "city": "Riverside",
+    "state": "New York",
+    "website_url": "https://astra.example"
+  },
+  {
+    "id": "s9",
+    "name": "Polaris Pub",
+    "brewery_type": "micro",
+    "city": "Harbor",
+    "state": "Maine",
+    "website_url": "https://polaris.example"
+  },
+  {
+    "id": "s10",
+    "name": "Shooting Star Brewery",
+    "brewery_type": "regional",
+    "city": "Summit",
+    "state": "Utah",
+    "website_url": "https://shootingstar.example"
+  },
+  {
+    "id": "s11",
+    "name": "Aurora Hops",
+    "brewery_type": "micro",
+    "city": "Cliffside",
+    "state": "Alaska",
+    "website_url": "https://aurora.example"
+  },
+  {
+    "id": "s12",
+    "name": "Zenith Brewing Co.",
+    "brewery_type": "brewpub",
+    "city": "Brookfield",
+    "state": "Ohio",
+    "website_url": "https://zenith.example"
+  }
+]
