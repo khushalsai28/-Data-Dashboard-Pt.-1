@@ -1,0 +1,64 @@
+import React, { useState, useMemo } from 'react'
+import SearchBar from './SearchBar'
+import BreweryList from './BreweryList'
+
+export default function Dashboard({ items, loading }) {
+  const [query, setQuery] = useState('')
+  const [typeFilter, setTypeFilter] = useState('all')
+
+  const types = useMemo(() => {
+    const s = new Set(items.map(i => i.brewery_type).filter(Boolean))
+    return ['all', ...Array.from(s)]
+  }, [items])
+
+  const filtered = useMemo(() => {
+    return items
+      .filter(i => i.name.toLowerCase().includes(query.toLowerCase()))
+      .filter(i => (typeFilter === 'all' ? true : i.brewery_type === typeFilter))
+  }, [items, query, typeFilter])
+
+  const total = items.length
+  const uniqueStates = new Set(items.map(i => i.state).filter(Boolean)).size
+  const mostCommonType = useMemo(() => {
+    const freq = {}
+    items.forEach(i => {
+      const t = i.brewery_type || 'unknown'
+      freq[t] = (freq[t] || 0) + 1
+    })
+    const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1])
+    return sorted[0] ? `${sorted[0][0]} (${sorted[0][1]})` : '—'
+  }, [items])
+
+  return (
+    <section className="dashboard">
+      <div className="summary-cards">
+        <div className="card">
+          <h3>Total Breweries</h3>
+          <div className="stat">{total}</div>
+        </div>
+        <div className="card">
+          <h3>States Represented</h3>
+          <div className="stat">{uniqueStates}</div>
+        </div>
+        <div className="card">
+          <h3>Top Type</h3>
+          <div className="stat">{mostCommonType}</div>
+        </div>
+      </div>
+
+      <SearchBar
+        query={query}
+        setQuery={setQuery}
+        typeFilter={typeFilter}
+        setTypeFilter={setTypeFilter}
+        types={types}
+      />
+
+      {loading ? (
+        <div className="loading">Loading…</div>
+      ) : (
+        <BreweryList items={filtered} />
+      )}
+    </section>
+  )
+}

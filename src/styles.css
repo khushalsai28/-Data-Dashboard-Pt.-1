@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap');
+
+:root{
+  --bg: #0b0616;
+  --card-bg: rgba(255,255,255,0.05);
+  --accent: #6b3bd6;
+}
+body{
+  font-family: 'Montserrat', system-ui, sans-serif;
+  margin:0;
+  color:#fff;
+  background: radial-gradient(ellipse at center, rgba(90,27,141,0.55), rgba(4,4,22,0.9)), url('/src/space-bg.jpg') center/cover fixed no-repeat;
+}
+.app-root{display:flex}
+.site-header{
+  width:220px;
+  padding:32px 20px;
+  background: linear-gradient(180deg, rgba(10,6,28,0.6), rgba(3,3,12,0.7));
+  min-height:100vh;
+  box-shadow: inset -2px 0 12px rgba(0,0,0,0.4);
+}
+.site-header .logo{font-size:22px; font-weight:800; margin-bottom:24px; display:flex; align-items:center; gap:8px}
+.side-nav ul{list-style:none; padding:0}
+.side-nav li{margin:18px 0; opacity:0.95}
+main{flex:1; padding:28px}
+.dashboard{background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); padding:26px; border-radius:16px; backdrop-filter: blur(4px);}
+.summary-cards{display:flex; gap:18px; margin-bottom:22px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); padding:20px; border-radius:14px; min-width:200px; text-align:center; box-shadow: 0 6px 18px rgba(0,0,0,0.4)}
+.card h3{margin:0 0 10px 0; font-weight:700}
+.card .stat{font-size:28px; font-weight:800}
+.controls{display:flex; gap:12px; align-items:center; margin-bottom:14px}
+.controls input{padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); color:#fff; width:320px}
+.controls select{padding:8px; border-radius:8px; background:rgba(0,0,0,0.3); color:#fff; border:1px solid rgba(255,255,255,0.06)}
+.breweries{width:100%; border-collapse:collapse}
+.breweries thead tr{border-bottom:1px solid rgba(255,255,255,0.04)}
+.breweries th{ text-align:left; padding:14px; opacity:0.95}
+.breweries td{padding:14px; border-top:1px solid rgba(255,255,255,0.02)}
+.breweries tbody tr:hover{background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.loading, .no-results{padding:24px; text-align:center}
+
+/* small responsive */
+@media (max-width:900px){
+  .summary-cards{flex-direction:column}
+  .controls input{width:100%}
+}
