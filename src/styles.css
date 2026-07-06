@@ -31,12 +31,23 @@ main{flex:1; padding:28px}
 .controls{display:flex; gap:12px; align-items:center; margin-bottom:14px}
 .controls input{padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); color:#fff; width:320px}
 .controls select{padding:8px; border-radius:8px; background:rgba(0,0,0,0.3); color:#fff; border:1px solid rgba(255,255,255,0.06)}
+.state-filter{display:flex; align-items:center; gap:8px}
+.state-options{display:flex; gap:8px; align-items:center}
+.state-options label{display:flex; gap:6px; align-items:center; font-size:13px}
+.slider{display:flex; flex-direction:column; gap:6px; font-size:13px}
+.slider input[type="range"]{width:160px}
 .breweries{width:100%; border-collapse:collapse}
 .breweries thead tr{border-bottom:1px solid rgba(255,255,255,0.04)}
 .breweries th{ text-align:left; padding:14px; opacity:0.95}
 .breweries td{padding:14px; border-top:1px solid rgba(255,255,255,0.02)}
 .breweries tbody tr:hover{background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
 .loading, .no-results{padding:24px; text-align:center}
+
+/* Header tweaks to match screenshot */
+.site-header .logo span{font-weight:800}
+.side-nav li{display:flex; gap:10px; align-items:center; color:#fff}
+.side-nav li span{opacity:0.95}
+
 
 /* small responsive */
 @media (max-width:900px){

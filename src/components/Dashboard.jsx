@@ -5,9 +5,16 @@ import BreweryList from './BreweryList'
 export default function Dashboard({ items, loading }) {
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
+  const [stateFilter, setStateFilter] = useState('all')
+  const [minCityLen, setMinCityLen] = useState(0)
 
   const types = useMemo(() => {
     const s = new Set(items.map(i => i.brewery_type).filter(Boolean))
+    return ['all', ...Array.from(s)]
+  }, [items])
+
+  const states = useMemo(() => {
+    const s = new Set(items.map(i => i.state).filter(Boolean))
     return ['all', ...Array.from(s)]
   }, [items])
 
@@ -15,7 +22,9 @@ export default function Dashboard({ items, loading }) {
     return items
       .filter(i => i.name.toLowerCase().includes(query.toLowerCase()))
       .filter(i => (typeFilter === 'all' ? true : i.brewery_type === typeFilter))
-  }, [items, query, typeFilter])
+      .filter(i => (stateFilter === 'all' ? true : i.state === stateFilter))
+      .filter(i => (i.city ? i.city.length >= minCityLen : false))
+  }, [items, query, typeFilter, stateFilter, minCityLen])
 
   const total = items.length
   const uniqueStates = new Set(items.map(i => i.state).filter(Boolean)).size
@@ -52,6 +61,11 @@ export default function Dashboard({ items, loading }) {
         typeFilter={typeFilter}
         setTypeFilter={setTypeFilter}
         types={types}
+        stateFilter={stateFilter}
+        setStateFilter={setStateFilter}
+        states={states}
+        minCityLen={minCityLen}
+        setMinCityLen={setMinCityLen}
       />
 
       {loading ? (
