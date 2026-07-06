@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import Header from './components/Header'
+import TopSummary from './components/TopSummary'
 import Dashboard from './components/Dashboard'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
     <div className="app-root">
       <Header />
       <main>
+        <TopSummary items={breweries} />
         <Dashboard items={breweries} loading={loading} />
       </main>
     </div>
