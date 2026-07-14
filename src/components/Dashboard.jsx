@@ -1,6 +1,9 @@
 import React, { useState, useMemo } from 'react'
 import SearchBar from './SearchBar'
 import BreweryList from './BreweryList'
+import BreweryTypeChart from './BreweryTypeChart'
+import StateChart from './StateChart'
+import BreweryInsights from './BreweryInsights'
 
 export default function Dashboard({ items, loading }) {
   const [query, setQuery] = useState('')
@@ -52,6 +55,15 @@ export default function Dashboard({ items, loading }) {
         <div className="card">
           <h3>Top Type</h3>
           <div className="stat">{mostCommonType}</div>
+        </div>
+      </div>
+
+      <div className="charts-section">
+        <h2>📈 Data Insights</h2>
+        <BreweryInsights items={items} />
+        <div className="charts-grid">
+          <BreweryTypeChart items={items} />
+          <StateChart items={items} />
         </div>
       </div>
 

@@ -1,7 +1,8 @@
-import React, { useEffect, useState, useMemo } from 'react'
+import React, { useEffect, useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
-import TopSummary from './components/TopSummary'
 import Dashboard from './components/Dashboard'
+import DetailView from './components/DetailView'
 import sampleData from './data/sample.json'
 
 export default function App() {
@@ -36,8 +37,10 @@ export default function App() {
     <div className="app-root">
       <Header />
       <main>
-        <TopSummary items={breweries} />
-        <Dashboard items={breweries} loading={loading} />
+        <Routes>
+          <Route path="/" element={<Dashboard items={breweries} loading={loading} />} />
+          <Route path="/brewery/:id" element={<DetailView items={breweries} />} />
+        </Routes>
       </main>
     </div>
   )

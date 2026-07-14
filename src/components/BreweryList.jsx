@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 export default function BreweryList({ items }) {
   if (!items.length) return <div className="no-results">No results</div>
@@ -15,8 +16,12 @@ export default function BreweryList({ items }) {
       </thead>
       <tbody>
         {items.map(item => (
-          <tr key={item.id}>
-            <td>{item.name}</td>
+          <tr key={item.id} className="brewery-row">
+            <td>
+              <Link to={`/brewery/${item.id}`} className="brewery-link">
+                {item.name}
+              </Link>
+            </td>
             <td>
               {item.city}, {item.state}
             </td>
